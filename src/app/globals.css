@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* === Tambahan untuk Hero Section: animasi floating pelan pada avatar === */
+.avatar-float {
+  animation: avatar-float-move 5s ease-in-out infinite;
+}
+
+@keyframes avatar-float-move {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(1.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-float {
+    animation: none;
+  }
+}
+
+/* === Tambahan: animasi shine/kilau untuk heading judul (Nama Hero, About Me, Skills & Tech Stack) === */
+.heading-shine {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(100deg,
+      #ffffff 40%,
+      #ffffff 47%,
+      #b0b0b0 50%,
+      #ffffff 53%,
+      #ffffff 60%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: heading-shine-move 4s ease-in-out infinite;
+}
+
+@keyframes heading-shine-move {
+  0% {
+    background-position: 150% 0;
+  }
+
+  55% {
+    background-position: -50% 0;
+  }
+
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+/* === Tambahan untuk Hero Section === */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+
+/* === Tambahan untuk About Section: animasi shine/glow berkedip pada angka stats === */
+.stat-shine {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(100deg,
+      #e94f7c 40%,
+      #ffffff 50%,
+      #e94f7c 60%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: stat-shine-move 3s ease-in-out infinite;
+}
+
+@keyframes stat-shine-move {
+  0% {
+    background-position: 150% 0;
+  }
+
+  60% {
+    background-position: -50% 0;
+  }
+
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+
+
+/* === Tambahan untuk Skills Section: animasi otomatis khusus mobile (tidak ada hover di HP) === */
+@keyframes skill-card-pulse-glow {
+
+  0%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.03);
+    box-shadow: none;
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    border-color: rgba(255, 255, 255, 0.45);
+    background-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    transform: translateY(-3px) scale(1.03);
+  }
+}
+
+/* === Tambahan untuk Skills Section: animasi reveal bertahap sekali saat halaman dimuat === */
+.skills-reveal {
+  opacity: 0;
+  animation: skills-reveal-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes skills-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hanya aktif di layar sempit (mobile/tablet kecil tanpa hover) */
+@media (max-width: 767px) {
+  .skill-card-pulse {
+    animation: skill-card-pulse-glow 4s ease-in-out infinite;
+  }
+}
+
+/* Di desktop (ada mouse/hover), matikan animasi otomatis ini sepenuhnya */
+@media (min-width: 768px) {
+  .skill-card-pulse {
+    animation: none;
+  }
+}
+
+
+/* === Tambahan: kursor berkedip untuk efek typewriter di About Me === */
+.typewriter-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: typewriter-blink 0.8s step-end infinite;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@keyframes typewriter-blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* === Tambahan untuk Experience Section: animasi entrance saat scroll (bukan cuma sekali pas load) === */
+.experience-card {
+  /* Easing custom (cubic-bezier) untuk transisi entrance & hover yang lebih smooth dari ease-out bawaan */
+  transition-property: opacity, transform, border-color, background-color, box-shadow;
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.experience-card-hidden {
+  opacity: 0;
+  transform: translateY(36px) scale(0.96);
+}
+
+.experience-card-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Hover pada logo — easing smooth terpisah dari transisi card */
+.logo-hover-smooth {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Shine bergerak di border card — teknik sama seperti heading-shine (gradient bergerak via background-position) */
+.card-border-shine {
+  position: relative;
+}
+
+.card-border-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(100deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.8) 50%,
+      transparent 65%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: card-border-shine-move 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes card-border-shine-move {
+  0% {
+    background-position: 150% 0;
+  }
+
+  55% {
+    background-position: -50% 0;
+  }
+
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+/* === Tambahan untuk Experience Section mobile: animasi entrance timeline saat scroll === */
+.timeline-item {
+  transition-property: opacity, transform;
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-item-hidden {
+  opacity: 0;
+  transform: translateX(-16px) translateY(12px);
+}
+
+.timeline-item-visible {
+  opacity: 1;
+  transform: translateX(0) translateY(0);
+}
+
+
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
